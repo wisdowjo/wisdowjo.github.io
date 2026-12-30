@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wisdow Menu | منيو ويزدو</title>
+<meta name="claude:search" content="A photo-led mobile QR menu for a study house café: a hero photo in an arch frame, a swipeable row of signature drinks and desserts, a search box, sticky category tabs and price lists with small and medium sizes. Dark espresso background with gold accents and arch shapes, like a premium café digital menu.">
+<meta name="theme-color" content="#120e0b">
+<style>
+@font-face{font-family:C;font-weight:400;src:url(cairo-arabic-400-normal.woff2) format('woff2')}
+@font-face{font-family:C;font-weight:700;src:url(cairo-arabic-700-normal.woff2) format('woff2')}
+@font-face{font-family:C;font-weight:400;src:url(cairo-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013,U+00B7}
+@font-face{font-family:C;font-weight:700;src:url(cairo-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+2013,U+00B7}
+:root{color-scheme:dark;--bg:#120e0b;--card:#1b1511;--line:#2e251e;--gold:#E8B86D;--ink:#f4ede5;--mut:#a7998a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 C,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;padding:18px 16px 0;max-width:640px;margin:0 auto}
+.arch{position:relative;z-index:1;border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:9/8;background:#241b14 url(img/img_hero.jpg) center/cover}
+.arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,14,11,0) 35%,rgba(18,14,11,.55) 62%,rgba(18,14,11,.95) 100%)}
+.hcap{position:absolute;left:0;right:0;bottom:22px;z-index:1;text-align:center}
+.hcap img{width:42px;display:block;margin:0 auto 10px}
+.hcap h1{margin:0;font-size:40px;line-height:1.05}.hcap h1 span{color:var(--gold)}
+.hcap p{margin:6px 0 0;color:#d8cdbf;font-size:14px}
+.st{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:6px 14px;border-radius:999px;background:rgba(18,14,11,.7);border:1px solid var(--line);font-size:13.5px;font-weight:700}
+.peek{position:absolute;z-index:0;top:34px;left:22px;height:210px;transform:rotate(-9deg);transform-origin:bottom center;animation:pk 1s .3s both cubic-bezier(.3,1.4,.5,1)}
+[dir=ltr] .peek{left:auto;right:22px;transform:rotate(9deg)}
+@keyframes pk{from{translate:0 60px;opacity:0}}
+.st i{width:8px;height:8px;border-radius:50%;background:#7bd389}.st.off i{background:#e0786a}
+</style>
+<header class="hero">
+ <img class="peek" id="peek" src="chars/sanfoor.webp" alt="">
+ <div class="arch"></div>
+ <div class="hcap">
+  <img src="img/mark.png" alt="Wisdow">
+  <h1 id="h1">منيو <span>ويزدو</span></h1>
+  <p>Study House · Coffee Specialist</p>
+  <div class="st" id="st"><i></i><span id="stt">يومياً 8 الصبح – 3 الفجر</span></div>
+ </div>
+</header>
+
+<style>
+.picks{max-width:640px;margin:26px auto 0}
+.picks h2,.cat h2{margin:0 16px 12px;font-size:22px;color:var(--gold)}
+.pkh{display:flex;align-items:flex-end;justify-content:space-between;margin:0 16px -4px}.pkh h2{margin:0 0 16px!important}.bust{height:74px;width:80px;overflow:hidden;flex:none;margin-bottom:-1px}.bust img{height:200px;display:block;margin:6px auto 0;animation:pk 1s .6s both cubic-bezier(.3,1.4,.5,1)}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 16px 6px;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.pk{flex:none;width:44%;max-width:200px;scroll-snap-align:start}
+.pk .ph{border-radius:999px 999px 18px 18px;aspect-ratio:4/5;background:#241b14 center/cover;border:1px solid var(--line)}
+.pk b{display:block;margin-top:8px;font-size:14.5px;line-height:1.3}
+.pk span{color:var(--gold);font-weight:700;font-size:14px}
+</style>
+<section class="picks">
+ <div class="pkh"><h2 id="ph">اختيارات ويزدو</h2><div class="bust"><img src="chars/major-business.webp" alt=""></div></div>
+ <div class="row" id="picks"></div>
+</section>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:rgba(18,14,11,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);margin-top:22px}
+.tools .in{max-width:640px;margin:0 auto;padding:10px 16px 0}
+.tr{display:flex;gap:8px}.lt{flex:none;width:48px;height:44px;border-radius:14px;border:1px solid var(--gold);background:transparent;color:var(--gold);font:700 15px C,system-ui;cursor:pointer}.lt:focus-visible{outline:2px solid var(--gold)}
+.srch{flex:1;width:100%;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:16px C,system-ui;padding:0 14px}
+.srch:focus{outline:2px solid var(--gold);outline-offset:1px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0 12px;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;padding:8px 15px;border:1px solid var(--line);border-radius:999px 999px 12px 12px;min-height:40px;display:flex;align-items:center}
+nav a.on{background:var(--gold);color:#1a140f;border-color:var(--gold)}
+</style>
+<div class="tools"><div class="in"><div class="tr">
+ <input class="srch" id="q" type="search" placeholder="ابحث عن مشروبك… مثلاً latte" aria-label="بحث"><button class="lt" id="lt" type="button" aria-label="Language">EN</button></div>
+ <nav id="nav"></nav>
+</div></div>
+
+<style>
+main{max-width:640px;margin:0 auto;padding:4px 0 10px}
+.cat{margin-top:26px}
+.ch{display:flex;align-items:center;gap:12px;margin:0 16px 4px}
+.ch .ic{width:52px;height:60px;flex:none;border-radius:999px 999px 10px 10px;background:#241b14 center/cover;border:1px solid var(--line)}
+.ch .mc{height:84px;margin-inline-start:auto;margin-bottom:-8px}
+.ch h2{margin:0}.ch small{display:block;color:var(--mut);font-size:12.5px}
+.sz{display:flex;justify-content:flex-end;padding:6px 16px 0;color:var(--mut);font-size:12.5px;font-weight:700}.sz span{width:54px;text-align:center}
+ul{list-style:none;margin:0;padding:0 16px}
+li{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+li .th{width:44px;height:52px;flex:none;border-radius:999px 999px 8px 8px;background:#241b14 center/cover}
+li .n{flex:1;font-weight:700;font-size:16px;text-align:start}
+li .n small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.45}
+li .n em{font-style:normal;font-size:11px;font-weight:700;color:#1a140f;background:var(--gold);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+li .p{min-width:54px;text-align:center;color:var(--gold);font-weight:700;font-size:15.5px}
+.one li .p{min-width:auto}
+.empty img{display:block;height:150px;margin:0 auto 12px}
+.empty{display:none;text-align:center;color:var(--mut);padding:30px 16px}
+.ftw{max-width:640px;margin:26px auto 0;text-align:center;padding:0 16px;border-top:1px solid var(--line);padding-top:22px}
+.team{max-width:640px;margin:34px auto 0;padding:0 16px;text-align:center}.team img{width:100%;max-width:380px;display:block;margin:0 auto 8px}.team span{color:var(--ink);font-weight:700;font-size:15px}
+.cur{text-align:center;color:var(--mut);font-size:12.5px;margin:22px 16px 0}
+</style>
+<main id="menu"></main>
+<div class="empty" id="empty"><img src="chars/major-it.webp" alt=""><span id="emt">ما لقينا هالمشروب… جرّب اسم ثاني</span></div>
+<div class="team"><img src="chars/group-training.webp" alt="" loading="lazy"><span id="tmt">عندك مشروع جماعي؟ عنا قاعات للحجز</span></div>
+<p class="cur" id="cur">الأسعار بالدينار الأردني</p>
+
+<style>
+footer{max-width:640px;margin:0 auto;padding:4px 20px 44px;text-align:center;color:var(--mut);font-size:14px;line-height:1.9}
+.bye{display:block;width:100%;max-width:420px;margin:0 auto 6px}.byt{display:block;color:var(--gold);font-weight:700;font-size:18px;margin-bottom:14px}
+footer b{color:var(--ink)}footer a{color:var(--gold);text-decoration:none}
+</style>
+<div class="ftw"><img class="bye" src="chars/group-six-night.webp" alt=""><span class="byt" id="byt">نشوفك بكرا 👋</span></div>
+<footer id="ft">
+ <b>أوقات الدوام</b><br>يومياً 8 الصبح – 3 الفجر • الجمعة من 10 الصبح<br>
+ دخولية: اطلب أي إشي أو دينارين، واقعد قد ما بدك<br>
+ شارع الجامعة، مقابل بوابة الزراعة<br>
+ <a href="https://instagram.com/wisdow.jo">@wisdow.jo</a>
+</footer>
+
+<script src="menu.js"></script>
+<script>
+{
+const f=v=>v==null?'–':v.toFixed(2), bg=k=>k?` style="background-image:url(${IMG[k]})"`:'';
+const T={ar:{picks:'اختيارات ويزدو',ph:'ابحث عن مشروبك…',empty:'ما لقينا هالصنف… جرّب اسم ثاني',cur:'الأسعار بالدينار الأردني',sw:'EN',bye:'نشوفك بكرا 👋',tm:'عندك مشروع جماعي؟ عنا قاعات للحجز'},
+ en:{picks:'Wisdow Picks',ph:'Search the menu…',empty:'Nothing found… try another name',cur:'Prices in Jordanian Dinars (JOD)',sw:'ع',bye:'See you tomorrow 👋',tm:'Group project? Book one of our rooms'}};
+const PEEK=['sanfoor','sanfoor-f','sanfoor-f2','sanfoor-m2','wisdoctor','wisdoctor-f2','wisdoctor-m','wisdoctor-m2','wisdoctor-m3','wisdower','wisdower-f2','wisdower-m','wisdower-m2','wismaster','wismaster-f2','wismaster-f3','wismaster-m2'];
+const CH={hot:'wismaster-f3',winter:'wisdoctor',iced:'major-engineering',cold:'major-science',energy:'wisdower-m2',food:'major-nursing',sweets:'major-medical',extras:'wismaster-m2'};document.getElementById('peek').src='chars/'+PEEK[Math.floor(Math.random()*PEEK.length)]+'.webp';
+let L='ar';try{L=localStorage.getItem('wl')||'ar'}catch(e){}
+function nm(n){return L==='ar'?(AR[n]||n):n}
+function ds(d){return L==='ar'?(DAR[d]||d):d}
+function render(){
+ const t=T[L],root=document.documentElement;root.lang=L;root.dir=L==='ar'?'rtl':'ltr';
+ document.getElementById('lt').textContent=t.sw;document.getElementById('ph').textContent=t.picks;
+ document.getElementById('q').placeholder=t.ph;document.getElementById('emt').textContent=t.empty;document.getElementById('cur').textContent=t.cur;document.getElementById('byt').textContent=t.bye;document.getElementById('tmt').textContent=t.tm;window.stTxt&&stTxt();document.getElementById('h1').innerHTML=L==='ar'?'منيو <span>ويزدو</span>':'Wisdow <span>Menu</span>';document.getElementById('ft').innerHTML=L==='ar'?FT_AR:FT_EN;
+ document.getElementById('picks').innerHTML=PICKS.map(([n,p,k])=>`<div class="pk"><div class="ph"${bg(k)}></div><b>${nm(n)}</b><span>${p}</span></div>`).join('');
+ document.getElementById('nav').innerHTML=M.map(c=>`<a href="#${c[0]}">${L==='ar'?c[1]:c[2]}</a>`).join('');
+ document.getElementById('menu').innerHTML=M.map(([id,ar,en,ic,two,items])=>`<section class="cat${two?'':' one'}" id="${id}"><div class="ch">${ic?`<div class="ic"${bg(ic)}></div>`:''}<div><h2>${L==='ar'?ar:en}</h2><small>${L==='ar'?en:ar}</small></div>${CH[id]?`<img class="mc" src="chars/${CH[id]}.webp" alt="" loading="lazy">`:''}</div>${two?'<div class="sz"><span>S</span><span>M</span></div>':''}<ul>${items.map(([n,d,p,k])=>`<li data-s="${(n+' '+(AR[n]||'')+' '+d).toLowerCase()}">${k?`<div class="th"${bg(k)}></div>`:''}<div class="n">${nm(n)}${L==='ar'&&AR[n]&&AR[n]!==n?`<small>${n}</small>`:''}${d?`<small>${ds(d)}</small>`:''}</div>${Array.isArray(p)?p.map(x=>`<span class="p">${f(x)}</span>`).join(''):`<span class="p">${f(p)}</span>`}</li>`).join('')}</ul></section>`).join('');
+ links=[...document.querySelectorAll('nav a')];secs=links.map(a=>document.querySelector(a.getAttribute('href')));last=-1;
+ if(q.value)q.dispatchEvent(new Event('input'));upd();
+}
+// open now (Amman time)
+try{const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',hour:'numeric',hour12:false}).format(new Date())%24,d=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Amman',weekday:'short'}).format(new Date());
+ const start=d==='Fri'?10:8,open=h>=start||h<3;const st=document.getElementById('st');st.classList.toggle('off',!open);
+ window.stTxt=()=>{const ar=L==='ar';document.getElementById('stt').textContent=open?(ar?'مفتوحين هلأ • لحد 3 الفجر':'Open now · until 3 AM'):(ar?(d==='Fri'?'مسكرين • بنفتح 10 الصبح':'مسكرين • بنفتح 8 الصبح'):(d==='Fri'?'Closed · opens 10 AM':'Closed · opens 8 AM'))};stTxt();}catch(e){}
+
+// search
+var q=document.getElementById('q');const empty=document.getElementById('empty');
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let any=0;
+ document.querySelectorAll('.cat').forEach(s=>{let c=0;s.querySelectorAll('li').forEach(li=>{const ok=!v||li.dataset.s.includes(v);li.style.display=ok?'':'none';if(ok)c++});s.style.display=c?'':'none';any+=c});
+ empty.style.display=any?'none':'block';});
+
+// active tab
+let links=[],secs=[],last=-1;const nav=document.getElementById('nav');
+function upd(){const y=scrollY+140;let i=0;secs.forEach((s,k)=>{if(s.offsetParent&&s.offsetTop<=y)i=k});if(i===last)return;last=i;links.forEach((a,k)=>a.classList.toggle('on',k===i));const a=links[i];nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.clientWidth)/2,behavior:'smooth'})}
+addEventListener('scroll',upd,{passive:true});
+document.getElementById('lt').addEventListener('click',()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('wl',L)}catch(e){}render()});
+render();
+}
+</script>
+</body>
+</html>
