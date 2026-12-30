@@ -157,9 +157,17 @@ function render(){
  if(q.value)q.dispatchEvent(new Event('input'));upd();
 }
 // open now (Amman time)
-try{const h=+new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Amman',hour:'numeric',hour12:false}).format(new Date())%24,d=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Amman',weekday:'short'}).format(new Date());
- const start=d==='Fri'?10:8,open=h>=start||h<3;const st=document.getElementById('st');st.classList.toggle('off',!open);
- window.stTxt=()=>{const ar=L==='ar';document.getElementById('stt').textContent=open?(ar?'مفتوحين هلأ • لحد 3 الفجر':'Open now · until 3 AM'):(ar?(d==='Fri'?'مسكرين • بنفتح 10 الصبح':'مسكرين • بنفتح 8 الصبح'):(d==='Fri'?'Closed · opens 10 AM':'Closed · opens 8 AM'))};stTxt();}catch(e){}
+try{const P=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Amman',year:'numeric',month:'2-digit',day:'2-digit',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const today=new Date(Date.UTC(+P.year,+P.month-1,+P.day)),h=+P.hour+P.minute/60;
+ const key=d=>d.toISOString().slice(0,10),add=(d,n)=>new Date(d.getTime()+n*864e5);
+ const sched=d=>(window.SPECIAL&&SPECIAL[key(d)])||(d.getUTCDay()===5?[10,27]:[8,27]);
+ const [o,c]=sched(today),yc=sched(add(today,-1))[1];
+ const open=(h>=o&&h<c)||(h+24<yc);
+ const closeAt=h+24<yc?yc:c,openAt=h<o?o:sched(add(today,1))[0];
+ const st=document.getElementById('st');st.classList.toggle('off',!open);
+ const fa=x=>{x=x%24;return x===0?'12 بالليل':x<5?x+' الفجر':x<12?x+' الصبح':x===12?'12 الظهر':(x-12)+(x<17?' الظهر':x<19?' العصر':' المسا')};
+ const fe=x=>{x=x%24;return x===0?'midnight':x<12?x+' AM':x===12?'12 PM':(x-12)+' PM'};
+ window.stTxt=()=>{const ar=L==='ar';document.getElementById('stt').textContent=open?(ar?'موجودين هسا • لحد '+fa(closeAt):'We\u2019re here now · until '+fe(closeAt)):(ar?'بنرجع الساعة '+fa(openAt)+' ☕':'Back at '+fe(openAt)+' ☕')};stTxt();}catch(e){}
 
 // search
 var q=document.getElementById('q');const empty=document.getElementById('empty');
