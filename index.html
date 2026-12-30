@@ -142,7 +142,7 @@ const f=v=>v==null?'–':v.toFixed(2), bg=k=>k?` style="background-image:url(${I
 const T={ar:{picks:'اختيارات ويزدو',ph:'ابحث عن مشروبك…',empty:'ما لقينا هالصنف… جرّب اسم ثاني',cur:'الأسعار بالدينار الأردني',sw:'EN',bye:'نشوفك بكرا 👋',tm:'عندك مشروع جماعي؟ عنا قاعات للحجز'},
  en:{picks:'Wisdow Picks',ph:'Search the menu…',empty:'Nothing found… try another name',cur:'Prices in Jordanian Dinars (JOD)',sw:'ع',bye:'See you tomorrow 👋',tm:'Group project? Book one of our rooms'}};
 const PEEK=['sanfoor','sanfoor-f','sanfoor-f2','sanfoor-m2','wisdoctor','wisdoctor-f2','wisdoctor-m','wisdoctor-m2','wisdoctor-m3','wisdower','wisdower-f2','wisdower-m','wisdower-m2','wismaster','wismaster-f2','wismaster-f3','wismaster-m2'];
-const CH={hot:'wismaster-f3',winter:'wisdoctor',iced:'major-engineering',cold:'major-science',energy:'wisdower-m2',food:'major-nursing',sweets:'major-medical',extras:'wismaster-m2'};document.getElementById('peek').src='chars/'+PEEK[Math.floor(Math.random()*PEEK.length)]+'.webp';
+const CH={hot:'wismaster-f3',winter:'wisdoctor',iced:'major-engineering',cold:'major-science',energy:'wisdower-m2',food:'major-nursing',sweets:'coffee-cart',extras:'major-medical'};document.getElementById('peek').src='chars/'+PEEK[Math.floor(Math.random()*PEEK.length)]+'.webp';
 let L='ar';try{L=localStorage.getItem('wl')||'ar'}catch(e){}
 function nm(n){return L==='ar'?(AR[n]||n):n}
 function ds(d){return L==='ar'?(DAR[d]||d):d}
