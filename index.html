@@ -34,6 +34,19 @@ li[data-n]:active,.pk[data-n]:active{opacity:.75}
 .sh .pr{display:flex;justify-content:center;gap:12px;margin-top:16px}
 .sh .pr span{background:#2a211a;border:1px solid var(--line);border-radius:14px;padding:8px 18px;color:var(--gold);font-weight:700;font-size:20px;text-align:center}
 .sh .pr small{display:block;color:var(--mut);font-size:12px;font-weight:600;line-height:1}
+
+.st{cursor:pointer;-webkit-tap-highlight-color:transparent}.st:active{opacity:.75}
+.st b{font-size:11px;opacity:.7;margin-inline-start:2px}
+.hs .pn{padding-top:12px}
+.hs h3{margin:4px 0 14px}
+.hs ul{list-style:none;margin:0;padding:0}
+.hs li{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;font-size:16px}
+.hs li+li{border-top:1px solid var(--line)}
+.hs li.td{background:#2a211a;border-color:transparent;color:var(--gold);font-weight:700}
+.hs li.td+li{border-color:transparent}
+.hs li span:last-child{color:var(--mut);font-weight:600;white-space:nowrap}.hs li span:first-child{white-space:nowrap}.hs li{gap:10px;font-size:15px}
+.hs li.td span:last-child{color:var(--gold)}
+.hs li em{font-style:normal;font-size:10.5px;white-space:nowrap;background:var(--gold);color:#120e0b;border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-weight:700}
 </style>
 </head>
 <body>
@@ -59,7 +72,7 @@ li[data-n]:active,.pk[data-n]:active{opacity:.75}
   <img src="img/mark.png" alt="Wisdow">
   <h1 id="h1">منيو <span>ويزدو</span></h1>
   <p>Study House · Coffee Specialist</p>
-  <div class="st" id="st"><i></i><span id="stt">يومياً 8 الصبح – 3 الفجر</span></div>
+  <div class="st" id="st"><i></i><span id="stt">يومياً 8 الصبح – 3 الفجر</span><b>▾</b></div>
  </div>
 </header>
 
@@ -135,6 +148,7 @@ footer b{color:var(--ink)}footer a{color:var(--gold);text-decoration:none}
 </footer>
 
 <div class="sh" id="sh"><div class="bd"></div><div class="pn"><div class="gr"></div><button class="x" aria-label="close">×</button><div class="bp" id="sbp"></div><h3 id="snm"></h3><span class="en" id="sen"></span><p class="de" id="sde"></p><div class="pr" id="spr"></div></div></div>
+<div class="sh hs" id="hs"><div class="bd"></div><div class="pn"><div class="gr"></div><button class="x" aria-label="close">×</button><h3 id="hst"></h3><ul id="hsl"></ul></div></div>
 <script src="menu.js"></script>
 <script>
 {
@@ -165,6 +179,7 @@ try{const P=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/A
  const open=(h>=o&&h<c)||(h+24<yc);
  const closeAt=h+24<yc?yc:c,openAt=h<o?o:sched(add(today,1))[0];
  const st=document.getElementById('st');st.classList.toggle('off',!open);
+ window.HRS=()=>{const ar=L==='ar',dn=ar?['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];return [...Array(7)].map((_,i)=>{const d=add(today,i),[a,b]=sched(d),sp=!!(window.SPECIAL&&SPECIAL[key(d)]);return{n:dn[d.getUTCDay()]+(i===0?(ar?' (اليوم)':' (today)'):''),h:ar?fa(a)+' – '+fa(b):fe(a)+' – '+fe(b),t:i===0,sp}})};
  const fa=x=>{x=x%24;return x===0?'12 بالليل':x<5?x+' الفجر':x<12?x+' الصبح':x===12?'12 الظهر':(x-12)+(x<17?' الظهر':x<19?' العصر':' المسا')};
  const fe=x=>{x=x%24;return x===0?'midnight':x<12?x+' AM':x===12?'12 PM':(x-12)+' PM'};
  window.stTxt=()=>{const ar=L==='ar';document.getElementById('stt').textContent=open?(ar?'موجودين هسا • لحد '+fa(closeAt):'We\u2019re here now · until '+fe(closeAt)):(ar?'بنرجع الساعة '+fa(openAt)+' ☕':'Back at '+fe(openAt)+' ☕')};stTxt();}catch(e){}
@@ -201,6 +216,16 @@ let sy=null;const pn=sh.querySelector('.pn');
 pn.addEventListener('touchstart',e=>{sy=e.touches[0].clientY},{passive:true});
 pn.addEventListener('touchmove',e=>{if(sy==null)return;const dy=e.touches[0].clientY-sy;if(dy>0){pn.style.transition='none';pn.style.transform=`translateY(${dy}px)`}},{passive:true});
 pn.addEventListener('touchend',e=>{const dy=e.changedTouches[0].clientY-(sy??0);pn.style.transition='';pn.style.transform='';sy=null;if(dy>90)closeSh()});
+
+// hours sheet
+const hs=document.getElementById('hs');let hsOpen=false;
+function openHs(){if(!window.HRS)return;const ar=L==='ar';document.getElementById('hst').textContent=ar?'أوقات الدوام':'Opening Hours';
+ document.getElementById('hsl').innerHTML=HRS().map(r=>`<li class="${r.t?'td':''}"><span>${r.n}${r.sp?`<em>${ar?'دوام خاص':'Special'}</em>`:''}</span><span>${r.h}</span></li>`).join('');
+ hs.classList.add('on');document.body.style.overflow='hidden';if(!hsOpen){history.pushState({hs:1},'');hsOpen=true}}
+function closeHs(back){if(!hsOpen)return;hsOpen=false;hs.classList.remove('on');document.body.style.overflow='';if(!back)history.back()}
+addEventListener('popstate',()=>closeHs(true));
+hs.querySelector('.bd').onclick=()=>closeHs();hs.querySelector('.x').onclick=()=>closeHs();
+document.getElementById('st').addEventListener('click',openHs);
 render();
 }
 </script>
