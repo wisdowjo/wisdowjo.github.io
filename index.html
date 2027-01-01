@@ -98,6 +98,7 @@ nav a.on{background:var(--cc,#F09851);border-color:var(--cc,#F09851);color:#fff}
 .hp .act button{flex:1;font:700 15px C,system-ui;border-radius:999px;padding:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .hp .act button.pri{background:var(--gold);border-color:var(--gold);color:#09090B}
 #sh{z-index:60}
+.hp .op button:last-child:nth-child(odd){grid-column:1/-1}
 </style>
 </head>
 <body>
@@ -315,22 +316,20 @@ const _render=render;render=function(){_render();funk();heroFunk()};
 // ===== helper =====
 const HQ={ar:{q1:'مش عارف شو تطلب؟',q2:'تعال أساعدك تختار 👀',go:'ساعدني أختار',rn:'🎲 فاجئني',
  m:'شو وضعك اليوم؟',t:'سخن ولا بارد؟',c:'بدك قهوة؟',
- mo:[['exam','عندي امتحان 📚'],['night','سهران للصبح 🌙'],['treat','بدي أدلّع حالي 🍰'],['friends','قاعد مع صحابي ☕']],
+ mo:[['wake','بدي أصحصح ⚡'],['sweet','نفسي بإشي حلو 🍰'],['friends','قاعد مع صحابي ☕'],['hungry','جوعان 🥪']],
  to:[['h','سخن 🔥'],['c','بارد 🧊']],co:[['y','أكيد قهوة ☕'],['n','بدون قهوة 🙅']],
- res:{exam:'عندك امتحان؟ هدول بيصحصحوك 💪',night:'سهرانين؟ هدول بيضلّوا معك للصبح 🌙',treat:'بتستاهل تدلّع حالك 🍰',friends:'قعدة حلوة بدها إشي يزبط مع الكل ☕',rnd:'اختيار ويزدو إلك اليوم 🎲'},
+ res:{wake:'هدول بيصحصحوك وبيضلوا معك للصبح 💪',sweet:'بتستاهل إشي حلو 🍰',friends:'قعدة حلوة بدها إشي يزبط مع الكل ☕',hungry:'جوعان؟ هدول بيسدّوا جوعك 🥪',rnd:'اختيار ويزدو إلك اليوم 🎲'},
  with:'ومعه؟',again:'من الأول',more:'🎲 كمان وحدة',close:'تمام'},
 en:{q1:'Not sure what to order?',q2:'Let me help you pick 👀',go:'Help me choose',rn:'🎲 Surprise me',
  m:'What\u2019s your vibe today?',t:'Hot or cold?',c:'Coffee?',
- mo:[['exam','Exam tomorrow 📚'],['night','Up all night 🌙'],['treat','Treat myself 🍰'],['friends','Chilling with friends ☕']],
+ mo:[['wake','Need to wake up ⚡'],['sweet','Craving something sweet 🍰'],['friends','Chilling with friends ☕'],['hungry','Hungry 🥪']],
  to:[['h','Hot 🔥'],['c','Cold 🧊']],co:[['y','Coffee please ☕'],['n','No coffee 🙅']],
- res:{exam:'Exam? These will wake you up 💪',night:'Long night? These have your back 🌙',treat:'You deserve a treat 🍰',friends:'Good company, good drinks ☕',rnd:'Wisdow picked this for you 🎲'},
+ res:{wake:'These will keep you going all night 💪',sweet:'You deserve something sweet 🍰',friends:'Good company, good drinks ☕',hungry:'Hungry? These will fix that 🥪',rnd:'Wisdow picked this for you 🎲'},
  with:'Add on?',again:'Start over',more:'🎲 Another one',close:'Done'}};
 const POOL={
- exam:['Espresso','Americano','V60','Turkish Coffee','Cortado','Flat White','Iced Americano','Cold Brew','Iced V60','Red Bull','Karak Tea','Tea','Matcha','Boom Boom','Iced Tea Lemon'],
- night:['Cold Brew','Americano','Iced Latte','Latte','Turkish Coffee','Red Bull Mix','Smoothie Red Bull','Karak Tea','Boom Boom Mix','Iced Americano','Cappuccino','Red Bull'],
- treat:['Spanish Latte','Salted Caramel','Pistachio Latte','White Mocha','Mocha','Iced Latte Snickers','Iced Salted Caramel','Iced Spanish Latte','Hot Chocolate Luxury','Sahlab','Pistachio Milk','Milkshake','Iced Hot Chocolate','Frappe'],
+ wake:['Espresso','Americano','V60','Turkish Coffee','Cortado','Flat White','Cold Brew','Iced Americano','Iced V60','Iced Latte','Latte','Cappuccino','Red Bull','Red Bull Mix','Smoothie Red Bull','Boom Boom','Boom Boom Mix','Karak Tea','Tea','Matcha','Iced Tea Lemon'],
  friends:['Latte','Cappuccino','Mocha','Caramel Macchiato','Iced Spanish Latte','Iced Caramel Macchiato','Mojito','Iced Tea Peach','Mango Juice','Strawberry Juice','Sahlab','Karak Tea','Hot Chocolate Luxury','Smoothie']};
-const SIDE={exam:['Nuts','Protein Bar'],night:['Turkey Sandwich','Nuts','Protein Bar'],treat:['San Sebastian','Cheesecake','Tiramisu'],friends:['Cookies','Lazy Cake','Cheesecake']};
+const SIDE={wake:['Nuts','Protein Bar','Turkey Sandwich'],friends:['Cookies','Lazy Cake','Cheesecake']};
 const HCH=['wisdoctor-m2','sanfoor-f','wisdower-m','wismaster-f3'];
 const CAT={};M.forEach(c=>c[5].forEach(i=>{CAT[i[0]]=c[0]}));
 const isHot=n=>['hot','winter'].includes(CAT[n]);
@@ -343,7 +342,7 @@ const OC=['#C2414B','#3563C9','#7E44B8','#0F766E','#3FAE70','#B45309'];
 function step(k){const t=HQ[L];const st=['m','t','c'].indexOf(k);
  const opts=k==='m'?t.mo:k==='t'?t.to:t.co;
  hpc.innerHTML=`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><div class="qh"><img src="chars/${HCH[st]}.webp" alt=""><h3>${t[k]}</h3></div><div class="op">${opts.map(([v,l],i)=>`<button data-v="${v}" style="background:${OC[(i+st*2)%OC.length]}">${l}</button>`).join('')}</div>`;
- hpc.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{A[k]=b.dataset.v;k==='m'?step('t'):k==='t'?step('c'):result()});}
+ hpc.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{A[k]=b.dataset.v;if(k==='m'&&(A.m==='hungry'||A.m==='sweet'))return result();k==='m'?step('t'):k==='t'?step('c'):result()});}
 function pick(arr,n){arr=arr.slice();const o=[];while(arr.length&&o.length<n){o.push(arr.splice(Math.floor(Math.random()*arr.length),1)[0])}return o}
 const CUP='<svg viewBox="0 0 44 44"><path d="M6 14 H32 V30 A10 10 0 0 1 22 40 H16 A10 10 0 0 1 6 30Z" fill="#fff"/><path d="M32 18 H36 A5 5 0 0 1 36 28 H32" fill="none" stroke="#fff" stroke-width="4"/></svg>';
 function card(n,tagTxt,tagCol){const it=IT[n]||{};const pr=Array.isArray(it.p)?it.p.map((x,i)=>x==null?'':`<span style="display:inline-block;margin-inline-end:12px"><small style="display:inline;color:var(--mut);margin-inline-end:4px">${i?'M':'S'}</small>${f(x)}</span>`).join(''):f(it.p);const c=CC[CAT[n]]||'#F09851';
@@ -351,6 +350,8 @@ function card(n,tagTxt,tagCol){const it=IT[n]||{};const pr=Array.isArray(it.p)?i
  return `<div class="rc" ${it.k?`data-n="${n}"`:''}>${im}<div>${tagTxt?`<span class="tag" style="background:${tagCol}">${tagTxt}</span>`:''}<b>${nm(n)}</b>${L==='ar'&&AR[n]&&AR[n]!==n?`<small>${n}</small>`:''}${it.d?`<small>${ds(it.d)}</small>`:''}<div class="pp">${pr}</div></div></div>`}
 function result(rnd){const t=HQ[L];let list,line,side=[];
  if(rnd){const all=Object.keys(IT).filter(n=>['hot','winter','iced','cold'].includes(CAT[n]));list=pick(all,1);line=t.res.rnd}
+ else if(A.m==='sweet'){const F=Object.keys(IT).filter(n=>CAT[n]==='sweets');const ph=F.filter(n=>IT[n].k),np=F.filter(n=>!IT[n].k);list=pick(ph,2).concat(pick(np,3)).slice(0,3);line=t.res.sweet;side=pick(['Spanish Latte','Salted Caramel','Pistachio Latte','White Mocha','Iced Latte Snickers','Iced Spanish Latte','Hot Chocolate Luxury','Milkshake'].filter(n=>IT[n]),1)}
+ else if(A.m==='hungry'){const F=Object.keys(IT).filter(n=>CAT[n]==='food');const ph=F.filter(n=>IT[n].k),np=F.filter(n=>!IT[n].k);list=pick(ph,1).concat(pick(np,3)).slice(0,3);line=t.res.hungry;side=pick(['Iced Tea Peach','Latte','Orange Juice','Iced Spanish Latte','Mojito','Americano'].filter(n=>IT[n]),1)}
  else{let P=POOL[A.m].filter(n=>IT[n]);let Q=P.filter(n=>isHot(n)===(A.t==='h')&&isCof(n)===(A.c==='y'));
   if(Q.length<2)Q=Q.concat(P.filter(n=>isHot(n)===(A.t==='h')&&!Q.includes(n)));
   if(Q.length<2)Q=Q.concat(P.filter(n=>!Q.includes(n)));
