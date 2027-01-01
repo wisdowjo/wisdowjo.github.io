@@ -97,6 +97,7 @@ nav a.on{background:var(--cc,#F09851);border-color:var(--cc,#F09851);color:#fff}
 .hp .act{display:flex;gap:8px;margin-top:16px}
 .hp .act button{flex:1;font:700 15px C,system-ui;border-radius:999px;padding:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .hp .act button.pri{background:var(--gold);border-color:var(--gold);color:#09090B}
+#sh{z-index:60}
 </style>
 </head>
 <body>
@@ -262,8 +263,8 @@ function openSh(n){const it=IT[n];if(!it||!it.k)return;
  const pr=Array.isArray(it.p)?it.p.map((x,i)=>x==null?'':`<span><small>${i?'M':'S'}</small>${f(x)}</span>`).join(''):`<span>${f(it.p)}</span>`;
  document.getElementById('spr').innerHTML=pr;
  sh.classList.add('on');document.body.style.overflow='hidden';if(!shOpen){history.pushState({sh:1},'');shOpen=true}}
-function closeSh(back){if(!shOpen)return;shOpen=false;sh.classList.remove('on');document.body.style.overflow='';if(!back)history.back()}
-addEventListener('popstate',()=>closeSh(true));
+function closeSh(back){if(!shOpen)return;shOpen=false;sh.classList.remove('on');if(!(typeof hpOpen!=='undefined'&&hpOpen))document.body.style.overflow='';if(!back)history.back()}
+addEventListener('popstate',e=>{if(e.state&&e.state.sh)return;closeSh(true)});
 sh.querySelector('.bd').onclick=()=>closeSh();sh.querySelector('.x').onclick=()=>closeSh();
 document.addEventListener('click',e=>{const el=e.target.closest('[data-n]');if(el)openSh(el.dataset.n)});
 let sy=null;const pn=sh.querySelector('.pn');
@@ -337,7 +338,7 @@ const isCof=n=>(['hot','iced'].includes(CAT[n])&&n!=='Matcha')||n==='Hot Chocola
 const hp=document.getElementById('hp'),hpc=document.getElementById('hpc');let hpOpen=false,A={};
 function hopen(){hp.classList.add('on');document.body.style.overflow='hidden';if(!hpOpen){history.pushState({hp:1},'');hpOpen=true}}
 function hclose(back){if(!hpOpen)return;hpOpen=false;hp.classList.remove('on');document.body.style.overflow='';if(!back)history.back()}
-addEventListener('popstate',()=>hclose(true));hp.querySelector('.bd').onclick=()=>hclose();hp.querySelector('.x').onclick=()=>hclose();
+addEventListener('popstate',e=>{if(e.state&&e.state.hp)return;hclose(true)});hp.querySelector('.bd').onclick=()=>hclose();hp.querySelector('.x').onclick=()=>hclose();
 const OC=['#C2414B','#3563C9','#7E44B8','#0F766E','#3FAE70','#B45309'];
 function step(k){const t=HQ[L];const st=['m','t','c'].indexOf(k);
  const opts=k==='m'?t.mo:k==='t'?t.to:t.co;
