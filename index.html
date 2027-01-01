@@ -66,6 +66,37 @@ nav a.on{background:var(--cc,#F09851);border-color:var(--cc,#F09851);color:#fff}
 @keyframes fl{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-7px) rotate(calc(var(--r) + 8deg))}}
 .hero .blob{position:absolute;z-index:0;border-radius:50%}
 @media (prefers-reduced-motion:reduce){.dd{animation:none}}
+
+.brand{position:relative;z-index:2;text-align:center;padding:8px 0 4px}
+.brand img{width:40px;display:block;margin:0 auto 8px}
+.brand h1{margin:0;font-size:38px;line-height:1.05}.brand h1 span{color:var(--gold)}
+.brand p{margin:4px 0 0;color:var(--mut);font-size:13.5px}
+.helper{position:relative;z-index:2;margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-radius:28px;min-height:230px;display:flex;align-items:flex-end;overflow:hidden}
+.hch{height:225px;margin:0 -10px -60px 0;flex:none;animation:pk 1s .2s both cubic-bezier(.3,1.4,.5,1)}
+.bub{flex:1;padding:22px 16px 18px 4px;align-self:center}
+.bub b{display:block;font-size:21px;line-height:1.3}
+.bub span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.hbt{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hbt button{font:700 14px C,system-ui;border:0;border-radius:999px;padding:9px 13px;background:var(--gold);color:#09090B;cursor:pointer}
+.hbt button.alt{background:transparent;color:#c9a8f0;border:2px solid #7E44B8}
+.hbt button:active{transform:scale(.96)}
+.hp .pn{max-height:88vh;overflow-y:auto}
+.hp .dots{display:flex;gap:6px;justify-content:center;margin-bottom:10px}.hp .dots i{width:22px;height:6px;border-radius:3px;background:var(--line)}.hp .dots i.on{background:var(--gold)}
+.hp .qh{display:flex;align-items:flex-end;gap:10px;margin-bottom:12px}
+.hp .qh img{height:120px;flex:none;margin-bottom:-6px}
+.hp .qh h3{margin:0 0 10px;font-size:22px;line-height:1.35;text-align:start}
+.hp .op{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hp .op button{font:700 16px C,system-ui;color:#fff;border:0;border-radius:20px;padding:16px 10px;min-height:68px;cursor:pointer;line-height:1.35}
+.hp .op button:active{transform:scale(.97)}
+.hp .rc{display:flex;gap:12px;align-items:center;background:#09090B;border:1px solid var(--line);border-radius:22px;padding:10px;margin-top:10px;cursor:pointer}
+.hp .rc .im{width:78px;height:92px;flex:none;border-radius:999px 999px 14px 14px;background:center/cover;display:flex;align-items:center;justify-content:center}
+.hp .rc .im svg{width:40px}
+.hp .rc b{display:block;font-size:17px}.hp .rc small{display:block;color:var(--mut);font-size:12.5px}
+.hp .rc .pp{color:var(--gold);font-weight:700;margin-top:4px}
+.hp .rc .tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 9px;margin-bottom:4px;color:#fff}
+.hp .act{display:flex;gap:8px;margin-top:16px}
+.hp .act button{flex:1;font:700 15px C,system-ui;border-radius:999px;padding:12px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.hp .act button.pri{background:var(--gold);border-color:var(--gold);color:#09090B}
 </style>
 </head>
 <body>
@@ -85,13 +116,16 @@ nav a.on{background:var(--cc,#F09851);border-color:var(--cc,#F09851);color:#fff}
 .st i{width:8px;height:8px;border-radius:50%;background:#7bd389}.st.off i{background:#e0786a}
 </style>
 <header class="hero">
- <img class="peek" id="peek" src="chars/sanfoor.webp" alt="">
- <div class="arch"></div>
- <div class="hcap">
+ <div class="brand">
   <img src="img/mark.png" alt="Wisdow">
   <h1 id="h1">منيو <span>ويزدو</span></h1>
   <p>Study House · Coffee Specialist</p>
   <div class="st" id="st"><i></i><span id="stt">يومياً 8 الصبح – 3 الفجر</span><b>▾</b></div>
+ </div>
+ <div class="helper">
+  <img class="hch" id="peek" src="chars/wisdoctor-m2.webp" alt="">
+  <div class="bub"><b id="hq1">مش عارف شو تطلب؟</b><span id="hq2">تعال أساعدك تختار 👀</span>
+   <div class="hbt"><button id="hgo" type="button">ساعدني أختار</button><button id="hrn" type="button" class="alt">🎲 فاجئني</button></div></div>
  </div>
 </header>
 
@@ -168,6 +202,7 @@ footer b{color:var(--ink)}footer a{color:var(--gold);text-decoration:none}
 
 <div class="sh" id="sh"><div class="bd"></div><div class="pn"><div class="gr"></div><button class="x" aria-label="close">×</button><div class="bp" id="sbp"></div><h3 id="snm"></h3><span class="en" id="sen"></span><p class="de" id="sde"></p><div class="pr" id="spr"></div></div></div>
 <div class="sh hs" id="hs"><div class="bd"></div><div class="pn"><div class="gr"></div><button class="x" aria-label="close">×</button><h3 id="hst"></h3><ul id="hsl"></ul></div></div>
+<div class="sh hp" id="hp"><div class="bd"></div><div class="pn"><div class="gr"></div><button class="x" aria-label="close">×</button><div id="hpc"></div></div></div>
 <script src="menu.js"></script>
 <script>
 {
@@ -175,7 +210,7 @@ const f=v=>v==null?'–':v.toFixed(2), bg=k=>k?` style="background-image:url(${I
 const T={ar:{picks:'اختيارات ويزدو',ph:'ابحث عن مشروبك…',empty:'ما لقينا هالصنف… جرّب اسم ثاني',cur:'الأسعار بالدينار الأردني',sw:'EN',bye:'نشوفك بكرا 👋',tm:'عندك مشروع جماعي؟ عنا قاعات للحجز'},
  en:{picks:'Wisdow Picks',ph:'Search the menu…',empty:'Nothing found… try another name',cur:'Prices in Jordanian Dinars (JOD)',sw:'ع',bye:'See you tomorrow 👋',tm:'Group project? Book one of our rooms'}};
 const PEEK=['sanfoor','sanfoor-f','sanfoor-f2','sanfoor-m2','wisdoctor','wisdoctor-f2','wisdoctor-m','wisdoctor-m2','wisdoctor-m3','wisdower','wisdower-f2','wisdower-m','wisdower-m2','wismaster','wismaster-f2','wismaster-f3','wismaster-m2'];
-const CH={hot:'wismaster-f3',winter:'wisdoctor',iced:'major-engineering',cold:'major-science',energy:'wisdower-m2',food:'major-nursing',sweets:'coffee-cart',extras:'major-medical'};document.getElementById('peek').src='chars/'+PEEK[Math.floor(Math.random()*PEEK.length)]+'.webp';
+const CH={hot:'wismaster-f3',winter:'wisdoctor',iced:'major-engineering',cold:'major-science',energy:'wisdower-m2',food:'major-nursing',sweets:'coffee-cart',extras:'major-medical'};document.getElementById('peek').src='chars/'+['wisdoctor-m2','wisdower-m','sanfoor-f','wismaster','wisdoctor-f2','wisdower'][Math.floor(Math.random()*6)]+'.webp';
 let L='ar';try{L=localStorage.getItem('wl')||'ar'}catch(e){}
 function nm(n){return L==='ar'?(AR[n]||n):n}
 function ds(d){return L==='ar'?(DAR[d]||d):d}
@@ -275,6 +310,57 @@ function heroFunk(){const h=document.querySelector('.hero');if(!h||h.dataset.f)r
  const ph=document.querySelector('.pkh');if(ph&&!ph.dataset.f){ph.dataset.f=1;ph.style.position='relative';ph.insertAdjacentHTML('beforeend',dd('star','#F09851','top:-6px;inset-inline-start:190px',24,0,.5)+dd('squig','#7E44B8','top:18px;inset-inline-start:215px',46,-10,1.1))}
 }
 const _render=render;render=function(){_render();funk();heroFunk()};
+
+// ===== helper =====
+const HQ={ar:{q1:'مش عارف شو تطلب؟',q2:'تعال أساعدك تختار 👀',go:'ساعدني أختار',rn:'🎲 فاجئني',
+ m:'شو وضعك اليوم؟',t:'سخن ولا بارد؟',c:'بدك قهوة؟',
+ mo:[['exam','عندي امتحان 📚'],['night','سهران للصبح 🌙'],['treat','بدي أدلّع حالي 🍰'],['friends','قاعد مع صحابي ☕']],
+ to:[['h','سخن 🔥'],['c','بارد 🧊']],co:[['y','أكيد قهوة ☕'],['n','بدون قهوة 🙅']],
+ res:{exam:'عندك امتحان؟ هدول بيصحصحوك 💪',night:'سهرانين؟ هدول بيضلّوا معك للصبح 🌙',treat:'بتستاهل تدلّع حالك 🍰',friends:'قعدة حلوة بدها إشي يزبط مع الكل ☕',rnd:'اختيار ويزدو إلك اليوم 🎲'},
+ with:'ومعه؟',again:'من الأول',more:'🎲 كمان وحدة',close:'تمام'},
+en:{q1:'Not sure what to order?',q2:'Let me help you pick 👀',go:'Help me choose',rn:'🎲 Surprise me',
+ m:'What\u2019s your vibe today?',t:'Hot or cold?',c:'Coffee?',
+ mo:[['exam','Exam tomorrow 📚'],['night','Up all night 🌙'],['treat','Treat myself 🍰'],['friends','Chilling with friends ☕']],
+ to:[['h','Hot 🔥'],['c','Cold 🧊']],co:[['y','Coffee please ☕'],['n','No coffee 🙅']],
+ res:{exam:'Exam? These will wake you up 💪',night:'Long night? These have your back 🌙',treat:'You deserve a treat 🍰',friends:'Good company, good drinks ☕',rnd:'Wisdow picked this for you 🎲'},
+ with:'Add on?',again:'Start over',more:'🎲 Another one',close:'Done'}};
+const POOL={
+ exam:['Espresso','Americano','V60','Turkish Coffee','Cortado','Flat White','Iced Americano','Cold Brew','Iced V60','Red Bull','Karak Tea','Tea','Matcha','Boom Boom','Iced Tea Lemon'],
+ night:['Cold Brew','Americano','Iced Latte','Latte','Turkish Coffee','Red Bull Mix','Smoothie Red Bull','Karak Tea','Boom Boom Mix','Iced Americano','Cappuccino','Red Bull'],
+ treat:['Spanish Latte','Salted Caramel','Pistachio Latte','White Mocha','Mocha','Iced Latte Snickers','Iced Salted Caramel','Iced Spanish Latte','Hot Chocolate Luxury','Sahlab','Pistachio Milk','Milkshake','Iced Hot Chocolate','Frappe'],
+ friends:['Latte','Cappuccino','Mocha','Caramel Macchiato','Iced Spanish Latte','Iced Caramel Macchiato','Mojito','Iced Tea Peach','Mango Juice','Strawberry Juice','Sahlab','Karak Tea','Hot Chocolate Luxury','Smoothie']};
+const SIDE={exam:['Nuts','Protein Bar'],night:['Turkey Sandwich','Nuts','Protein Bar'],treat:['San Sebastian','Cheesecake','Tiramisu'],friends:['Cookies','Lazy Cake','Cheesecake']};
+const HCH=['wisdoctor-m2','sanfoor-f','wisdower-m','wismaster-f3'];
+const CAT={};M.forEach(c=>c[5].forEach(i=>{CAT[i[0]]=c[0]}));
+const isHot=n=>['hot','winter'].includes(CAT[n]);
+const isCof=n=>(['hot','iced'].includes(CAT[n])&&n!=='Matcha')||n==='Hot Chocolate Luxury + Espresso';
+const hp=document.getElementById('hp'),hpc=document.getElementById('hpc');let hpOpen=false,A={};
+function hopen(){hp.classList.add('on');document.body.style.overflow='hidden';if(!hpOpen){history.pushState({hp:1},'');hpOpen=true}}
+function hclose(back){if(!hpOpen)return;hpOpen=false;hp.classList.remove('on');document.body.style.overflow='';if(!back)history.back()}
+addEventListener('popstate',()=>hclose(true));hp.querySelector('.bd').onclick=()=>hclose();hp.querySelector('.x').onclick=()=>hclose();
+const OC=['#C2414B','#3563C9','#7E44B8','#0F766E','#3FAE70','#B45309'];
+function step(k){const t=HQ[L];const st=['m','t','c'].indexOf(k);
+ const opts=k==='m'?t.mo:k==='t'?t.to:t.co;
+ hpc.innerHTML=`<div class="dots">${[0,1,2].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div><div class="qh"><img src="chars/${HCH[st]}.webp" alt=""><h3>${t[k]}</h3></div><div class="op">${opts.map(([v,l],i)=>`<button data-v="${v}" style="background:${OC[(i+st*2)%OC.length]}">${l}</button>`).join('')}</div>`;
+ hpc.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{A[k]=b.dataset.v;k==='m'?step('t'):k==='t'?step('c'):result()});}
+function pick(arr,n){arr=arr.slice();const o=[];while(arr.length&&o.length<n){o.push(arr.splice(Math.floor(Math.random()*arr.length),1)[0])}return o}
+const CUP='<svg viewBox="0 0 44 44"><path d="M6 14 H32 V30 A10 10 0 0 1 22 40 H16 A10 10 0 0 1 6 30Z" fill="#fff"/><path d="M32 18 H36 A5 5 0 0 1 36 28 H32" fill="none" stroke="#fff" stroke-width="4"/></svg>';
+function card(n,tagTxt,tagCol){const it=IT[n]||{};const pr=Array.isArray(it.p)?it.p.map((x,i)=>x==null?'':`<span style="display:inline-block;margin-inline-end:12px"><small style="display:inline;color:var(--mut);margin-inline-end:4px">${i?'M':'S'}</small>${f(x)}</span>`).join(''):f(it.p);const c=CC[CAT[n]]||'#F09851';
+ const ico=['food','sweets'].includes(CAT[n])?DD.star('#fff'):CUP;const im=it.k?`<div class="im" style="background-image:url(${IMG[it.k]})"></div>`:`<div class="im" style="background:${c}">${ico}</div>`;
+ return `<div class="rc" ${it.k?`data-n="${n}"`:''}>${im}<div>${tagTxt?`<span class="tag" style="background:${tagCol}">${tagTxt}</span>`:''}<b>${nm(n)}</b>${L==='ar'&&AR[n]&&AR[n]!==n?`<small>${n}</small>`:''}${it.d?`<small>${ds(it.d)}</small>`:''}<div class="pp">${pr}</div></div></div>`}
+function result(rnd){const t=HQ[L];let list,line,side=[];
+ if(rnd){const all=Object.keys(IT).filter(n=>['hot','winter','iced','cold'].includes(CAT[n]));list=pick(all,1);line=t.res.rnd}
+ else{let P=POOL[A.m].filter(n=>IT[n]);let Q=P.filter(n=>isHot(n)===(A.t==='h')&&isCof(n)===(A.c==='y'));
+  if(Q.length<2)Q=Q.concat(P.filter(n=>isHot(n)===(A.t==='h')&&!Q.includes(n)));
+  if(Q.length<2)Q=Q.concat(P.filter(n=>!Q.includes(n)));
+  const ph=Q.filter(n=>IT[n].k),np=Q.filter(n=>!IT[n].k);list=pick(ph,2).concat(pick(np,3)).slice(0,3);
+  line=t.res[A.m];side=pick(SIDE[A.m].filter(n=>IT[n]),1)}
+ hpc.innerHTML=`<div class="qh"><img src="chars/wismaster-f3.webp" alt=""><h3>${line}</h3></div>${list.map(n=>card(n)).join('')}${side.length?`<div style="margin-top:14px;color:var(--mut);font-weight:700">${t.with}</div>${side.map(n=>card(n)).join('')}`:''}<div class="act"><button id="ha">${rnd?t.more:t.again}</button><button class="pri" id="hc">${t.close}</button></div>`;
+ document.getElementById('ha').onclick=()=>{rnd?result(true):(A={},step('m'))};document.getElementById('hc').onclick=()=>hclose();}
+document.getElementById('hgo').onclick=()=>{A={};step('m');hopen()};
+document.getElementById('hrn').onclick=()=>{result(true);hopen()};
+function helperTxt(){const t=HQ[L];hq1.textContent=t.q1;hq2.textContent=t.q2;hgo.textContent=t.go;hrn.textContent=t.rn}
+const _r2=render;render=function(){_r2();helperTxt()};
 render();
 }
 </script>
